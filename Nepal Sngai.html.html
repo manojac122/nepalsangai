@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NepalSangai - नेपालसँगै</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dc0a2d;
+            --secondary: #ff6b35;
+            --accent: #ffd166;
+            --background: #f8f9fa;
+            --surface: #ffffff;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --border: #e2e8f0;
+            --nepal-flag-red: #dc0a2d;
+            --nepal-flag-blue: #003893;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        .dark-mode {
+            --primary: #ff6b35;
+            --secondary: #dc0a2d;
+            --accent: #ffd166;
+            --background: #1a202c;
+            --surface: #2d3748;
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --border: #4a5568;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .devanagari {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--nepal-flag-red), var(--secondary));
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            color: var(--nepal-flag-red);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-ne {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            flex: 0 1 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            position: relative;
+            padding: 10px;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--accent);
+            color: var(--text-primary);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, white, var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nepal-flag-red);
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        /* Language Switch */
+        .language-switch {
+            display: flex;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 4px;
+            margin: 0 15px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: none;
+            color: white;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--nepal-flag-red);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1400px;
+            margin: 90px auto 20px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 20px;
+        }
+
+        /* Sidebars */
+        .sidebar, .right-sidebar {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .sidebar-item, .contact, .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .sidebar-item:hover, .contact:hover, .trending-item:hover {
+            background: var(--background);
+            transform: translateX(5px);
+        }
+
+        .sidebar-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sidebar-item.active .sidebar-icon {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .sidebar-icon, .contact-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-item .sidebar-icon {
+            background: var(--background);
+            color: var(--primary);
+        }
+
+        .contact-avatar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            position: relative;
+        }
+
+        /* Create Post */
+        .create-post {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .post-input-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar-small {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+        }
+
+        .post-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 14px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: var(--background);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            border: none;
+        }
+
+        .post-input:hover {
+            background: var(--surface);
+            border-color: var(--primary);
+        }
+
+        .post-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .post-action:hover {
+            background: var(--background);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .action-icon {
+            font-size: 18px;
+        }
+
+        /* News Feed */
+        .news-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Post Styling */
+        .post {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .post:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 20px 0;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .user-location {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .post-content {
+            padding: 15px 20px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .post-stats:hover {
+            background: var(--background);
+        }
+
+        .post-actions-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 8px;
+            gap: 5px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: inherit;
+        }
+
+        .action-btn:hover {
+            background: var(--background);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .action-btn.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Reactions System */
+        .reactions-panel {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            background: var(--surface);
+            border-radius: 25px;
+            padding: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .action-btn:hover .reactions-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        .reaction {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            transform: scale(1);
+        }
+
+        .reaction:hover {
+            transform: scale(1.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 20px;
+            width: 500px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .post-form textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 16px;
+            font-family: inherit;
+            min-height: 120px;
+            background: var(--background);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .post-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(220, 10, 45, 0.1);
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c00928;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 10, 45, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--background);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg);
+        }
+
+        /* Online Indicator */
+        .online-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border: 2px solid var(--surface);
+            border-radius: 50%;
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--surface);
+            color: var(--text-primary);
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border);
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--error);
+        }
+
+        .notification.warning {
+            border-left: 4px solid var(--warning);
+        }
+
+        /* Comments Section */
+        .comments-section {
+            display: none;
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comment {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .comment-content {
+            background: var(--background);
+            padding: 10px 15px;
+            border-radius: 12px;
+            flex: 1;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--background);
+            color: var(--text-primary);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 250px 1fr;
+            }
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin-top: 80px;
+            }
+            .sidebar {
+                display: none;
+            }
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showNotification('गृह पृष्ठमा स्वागत छ!', 'success')">
+                <div class="logo-icon">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <div class="logo-text">
+                    <span>NepalSangai</span>
+                    <span class="logo-ne devanagari">नेपालसँगै</span>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="नेपालसँगैमा खोज्नुहोस्..." id="searchInput">
+                <div class="search-icon" onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="nav-icons">
+                <div class="language-switch">
+                    <button class="lang-btn active devanagari" onclick="switchLanguage('nepali')">नेपाली</button>
+                    <button class="lang-btn" onclick="switchLanguage('english')">English</button>
+                </div>
+                
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="nav-icon" onclick="showNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge" id="notificationCount">३</div>
+                </div>
+                <div class="user-avatar devanagari" onclick="showProfile()">स</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <button class="sidebar-item active" onclick="switchSection('home')">
+                    <div class="sidebar-icon"><i class="fas fa-home"></i></div>
+                    <span class="devanagari">गृह</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('profile')">
+                    <div class="sidebar-icon"><i class="fas fa-user"></i></div>
+                    <span class="devanagari">मेरो प्रोफाइल</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('friends')">
+                    <div class="sidebar-icon"><i class="fas fa-users"></i></div>
+                    <span class="devanagari">मित्रहरू</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('news')">
+                    <div class="sidebar-icon"><i class="fas fa-newspaper"></i></div>
+                    <span class="devanagari">समाचार</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title devanagari">व्यवसायिक</div>
+                <button class="sidebar-item" onclick="switchSection('jobs')">
+                    <div class="sidebar-icon"><i class="fas fa-briefcase"></i></div>
+                    <span class="devanagari">रोजगारी</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('business')">
+                    <div class="sidebar-icon"><i class="fas fa-store"></i></div>
+                    <span class="devanagari">व्यापार</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('education')">
+                    <div class="sidebar-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span class="devanagari">शिक्षा</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title devanagari">नेपाली संस्कृति</div>
+                <button class="sidebar-item" onclick="switchSection('food')">
+                    <div class="sidebar-icon"><i class="fas fa-utensils"></i></div>
+                    <span class="devanagari">पकवानहरू</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('music')">
+                    <div class="sidebar-icon"><i class="fas fa-music"></i></div>
+                    <span class="devanagari">सङ्गीत</span>
+                </button>
+                <button class="sidebar-item" onclick="switchSection('tourism')">
+                    <div class="sidebar-icon"><i class="fas fa-monument"></i></div>
+                    <span class="devanagari">पर्यटन</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Create Post -->
+            <div class="create-post">
+                <div class="post-input-container">
+                    <div class="user-avatar-small devanagari" onclick="showProfile()">स</div>
+                    <div class="post-input" onclick="openCreatePostModal()">
+                        <span class="devanagari">तपाईंको विचार साझा गर्नुहोस्...</span>
+                    </div>
+                </div>
+                <div class="post-actions">
+                    <button class="post-action" onclick="openCreatePostModal('photo')">
+                        <span class="action-icon"><i class="fas fa-image"></i></span>
+                        <span class="devanagari">तस्बिर</span>
+                    </button>
+                    <button class="post-action" onclick="openCreatePostModal('video')">
+                        <span class="action-icon"><i class="fas fa-video"></i></span>
+                        <span class="devanagari">भिडियो</span>
+                    </button>
+                    <button class="post-action" onclick="openCreatePostModal('job')">
+                        <span class="action-icon"><i class="fas fa-briefcase"></i></span>
+                        <span class="devanagari">रोजगारी</span>
+                    </button>
+                    <button class="post-action" onclick="openCreatePostModal('event')">
+                        <span class="action-icon"><i class="fas fa-calendar"></i></span>
+                        <span class="devanagari">कार्यक्रम</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- News Feed -->
+            <div class="news-feed" id="newsFeed">
+                <!-- Posts will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title devanagari">अनलाइन मित्रहरू</div>
+                <button class="contact" onclick="openChat('user1')">
+                    <div class="contact-avatar">र
+                        <div class="online-indicator"></div>
+                    </div>
+                    <span class="devanagari">राम श्रेष्ठ</span>
+                </button>
+                <button class="contact" onclick="openChat('user2')">
+                    <div class="contact-avatar">स
+                        <div class="online-indicator"></div>
+                    </div>
+                    <span class="devanagari">सिता महर्जन</span>
+                </button>
+                <button class="contact" onclick="openChat('user3')">
+                    <div class="contact-avatar">ह
+                        <div class="online-indicator"></div>
+                    </div>
+                    <span class="devanagari">हरि बास्नेत</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title devanagari">ट्रेन्डिङ</div>
+                <button class="trending-item" onclick="searchTrending('नेपाली')">
+                    <div style="background: var(--primary); color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px;">#नेपाली</div>
+                    <span class="devanagari">नेपाली संस्कृति</span>
+                </button>
+                <button class="trending-item" onclick="searchTrending('रोजगारी')">
+                    <div style="background: var(--secondary); color: white; padding: 4px 8px; border-radius: 6px; font-size: 12px;">#रोजगारी</div>
+                    <span class="devanagari">नयाँ रोजगारी</span>
+                </button>
+                <button class="trending-item" onclick="searchTrending('पर्यटन')">
+                    <div style="background: var(--accent); color: var(--text-primary); padding: 4px 8px; border-radius: 6px; font-size: 12px;">#पर्यटन</div>
+                    <span class="devanagari">नेपाल पर्यटन</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title devanagari" id="modalTitle">पोस्ट सिर्जना गर्नुहोस्</div>
+                <button class="close-modal" onclick="closeCreatePostModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="post-input-container">
+                    <div class="user-avatar-small devanagari">स</div>
+                    <div class="user-info">
+                        <h3 class="devanagari">तपाईं</h3>
+                        <div class="post-meta">
+                            <i class="fas fa-globe-asia"></i>
+                            <span class="devanagari">सबैले देख्न सक्छ</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="post-form" id="postForm">
+                    <textarea id="postContent" placeholder="तपाईंको विचार, अनुभव वा जानकारी साझा गर्नुहोस्..." class="devanagari"></textarea>
+                    <div id="mediaPreview" style="margin-bottom: 15px;"></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary devanagari" onclick="closeCreatePostModal()">रद्द गर्नुहोस्</button>
+                <button class="btn btn-primary devanagari" onclick="createPost()" id="postSubmitBtn">
+                    <span>पोस्ट गर्नुहोस्</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title devanagari">सूचनाहरू</div>
+                <button class="close-modal" onclick="closeNotifications()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-item" style="padding: 15px; border-bottom: 1px solid var(--border);">
+                    <div class="devanagari">राम श्रेष्ठ ले तपाईंको पोस्ट मनपराउनुभयो</div>
+                    <small class="devanagari" style="color: var(--text-secondary);">२ घण्टा अघि</small>
+                </div>
+                <div class="notification-item" style="padding: 15px; border-bottom: 1px solid var(--border);">
+                    <div class="devanagari">सिता महर्जन ले तपाईंलाई मित्रता अनुरोध पठाउनुभयो</div>
+                    <small class="devanagari" style="color: var(--text-secondary);">१ दिन अघि</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State Management
+        const appState = {
+            currentUser: {
+                name: "सुरज थापा",
+                initial: "स",
+                profession: "व्यवसायी"
+            },
+            currentLanguage: 'nepali',
+            currentSection: 'home',
+            posts: [],
+            notifications: [
+                { id: 1, message: "राम श्रेष्ठ ले तपाईंको पोस्ट मनपराउनुभयो", time: "२ घण्टा अघि", read: false },
+                { id: 2, message: "सिता महर्जन ले तपाईंलाई मित्रता अनुरोध पठाउनुभयो", time: "१ दिन अघि", read: false }
+            ],
+            onlineFriends: [
+                { id: 'user1', name: 'राम श्रेष्ठ', initial: 'र' },
+                { id: 'user2', name: 'सिता महर्जन', initial: 'स' },
+                { id: 'user3', name: 'हरि बास्नेत', initial: 'ह' }
+            ]
+        };
+
+        // Nepali style reactions
+        const REACTIONS = {
+            like: { emoji: '👍', name: 'मन पर्यो', color: '#3b82f6' },
+            love: { emoji: '❤️', name: 'माया', color: '#ec4899' },
+            haha: { emoji: '😂', name: 'हाँसो', color: '#f59e0b' },
+            wow: { emoji: '😮', name: 'आश्चर्य', color: '#f59e0b' },
+            sad: { emoji: '😢', name: 'दुःख', color: '#3b82f6' },
+            angry: { emoji: '😠', name: 'रिस', color: '#f97316' },
+            respect: { emoji: '🙏', name: 'आदर', color: '#10b981' },
+            namaste: { emoji: '🕉️', name: 'नमस्ते', color: '#8b5cf6' }
+        };
+
+        // Sample posts data
+        let posts = [
+            {
+                id: 1,
+                userId: "user1",
+                userName: "राम श्रेष्ठ",
+                userInitial: "र",
+                userProfession: "व्यापार",
+                location: "काठमाडौं",
+                content: "आज नयाँ नेपाली रेस्तुराँ खोलेकोमा धेरै खुसी लाग्यो! सबैलाई स्वागत छ। नेपाली खानाको स्वाद अनुभव गर्नुहोस्। 🍛🇳🇵 #नेपालीखाना #व्यापार",
+                likes: 45,
+                comments: [
+                    { user: "सिता महर्जन", comment: "धेरै राम्रो! जेठो सुक्रिया साझेदारी गर्नुभएकोमा।", time: "१ घण्टा अघि" },
+                    { user: "हरि बास्नेत", comment: "स्थान कहाँ छ?", time: "४५ मिनेट अघि" }
+                ],
+                shares: 8,
+                timestamp: "२ घण्टा अघि",
+                userReaction: null,
+                reactions: {
+                    like: 25,
+                    love: 12,
+                    respect: 8
+                },
+                showComments: false
+            },
+            {
+                id: 2,
+                userId: "user2", 
+                userName: "सिता महर्जन",
+                userInitial: "स",
+                userProfession: "शिक्षक",
+                location: "पोखरा",
+                content: "आज विद्यालयमा नेपाली संस्कृति दिवस मनाइयो। विद्यार्थीहरूले नेपाली संस्कृतिको धरोहलाई जोगाउनुपर्छ। 📚🌺 #शिक्षा #नेपालीसंस्कृति",
+                likes: 78,
+                comments: [
+                    { user: "राम श्रेष्ठ", comment: "धेरै राम्ररी काम गर्नुभएको छ!", time: "२ घण्टा अघि" }
+                ],
+                shares: 15,
+                timestamp: "५ घण्टा अघि",
+                userReaction: "respect",
+                reactions: {
+                    like: 45,
+                    respect: 25,
+                    love: 8
+                },
+                showComments: false
+            }
+        ];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            renderNewsFeed();
+            updateNotificationCount();
+            
+            // Set initial theme based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+            }
+
+            // Add keyboard event listeners
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+
+            // Search input event listener
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        // Theme functionality
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                showNotification('डार्क मोड सक्रिय गरियो', 'success');
+            } else {
+                icon.className = 'fas fa-moon';
+                showNotification('लाइट मोड सक्रिय गरियो', 'success');
+            }
+        }
+
+        // Language functionality
+        function switchLanguage(lang) {
+            appState.currentLanguage = lang;
+            const nepaliBtn = document.querySelector('.lang-btn:nth-child(1)');
+            const englishBtn = document.querySelector('.lang-btn:nth-child(2)');
+            
+            if (lang === 'nepali') {
+                nepaliBtn.classList.add('active');
+                englishBtn.classList.remove('active');
+                showNotification('भाषा नेपालीमा परिवर्तन गरियो', 'success');
+            } else {
+                englishBtn.classList.add('active');
+                nepaliBtn.classList.remove('active');
+                showNotification('Language changed to English', 'success');
+            }
+        }
+
+        // Section navigation
+        function switchSection(section) {
+            appState.currentSection = section;
+            
+            // Update active state in sidebar
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            showNotification(`${getSectionName(section)} सेक्सनमा स्विच गरियो`, 'success');
+            renderNewsFeed(); // Refresh content based on section
+        }
+
+        function getSectionName(section) {
+            const sections = {
+                'home': 'गृह',
+                'profile': 'प्रोफाइल',
+                'friends': 'मित्रहरू',
+                'news': 'समाचार',
+                'jobs': 'रोजगारी',
+                'business': 'व्यापार',
+                'education': 'शिक्षा',
+                'food': 'पकवानहरू',
+                'music': 'सङ्गीत',
+                'tourism': 'पर्यटन'
+            };
+            return sections[section] || section;
+        }
+
+        // Search functionality
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                showNotification(`"${query}" को लागि खोज्नुहोस्...`, 'success');
+                // In real app, this would filter posts
+                filterPosts(query);
+            } else {
+                showNotification('कृपया खोज्नका लागि केहि टाइप गर्नुहोस्', 'warning');
+            }
+        }
+
+        function searchTrending(topic) {
+            document.getElementById('searchInput').value = topic;
+            performSearch();
+        }
+
+        function filterPosts(query) {
+            const filteredPosts = posts.filter(post => 
+                post.content.toLowerCase().includes(query.toLowerCase()) ||
+                post.userName.toLowerCase().includes(query.toLowerCase())
+            );
+            renderFilteredPosts(filteredPosts, query);
+        }
+
+        // Modal functionality
+        let currentPostType = 'text';
+
+        function openCreatePostModal(type = 'text') {
+            currentPostType = type;
+            const modal = document.getElementById('createPostModal');
+            const title = document.getElementById('modalTitle');
+            
+            const titles = {
+                'text': 'पोस्ट सिर्जना गर्नुहोस्',
+                'photo': 'तस्बिर साझा गर्नुहोस्',
+                'video': 'भिडियो साझा गर्नुहोस्',
+                'job': 'रोजगारी सूचना साझा गर्नुहोस्',
+                'event': 'कार्यक्रम साझा गर्नुहोस्'
+            };
+            
+            title.textContent = titles[type] || titles['text'];
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+
+        function closeCreatePostModal() {
+            const modal = document.getElementById('createPostModal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.getElementById('postContent').value = '';
+                document.getElementById('mediaPreview').innerHTML = '';
+            }, 300);
+        }
+
+        function closeAllModals() {
+            closeCreatePostModal();
+            closeNotifications();
+        }
+
+        // Post creation
+        function createPost() {
+            const postContent = document.getElementById('postContent').value.trim();
+            const submitBtn = document.getElementById('postSubmitBtn');
+            
+            if (postContent === '') {
+                showNotification('कृपया पोस्टको लागि केहि सामग्री लेख्नुहोस्!', 'error');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.innerHTML = '<div class="loading"></div>';
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                const newPost = {
+                    id: posts.length + 1,
+                    userId: "currentUser",
+                    userName: appState.currentUser.name,
+                    userInitial: appState.currentUser.initial,
+                    userProfession: appState.currentUser.profession,
+                    location: "नेपाल",
+                    content: postContent,
+                    likes: 0,
+                    comments: [],
+                    shares: 0,
+                    timestamp: "अहिले",
+                    userReaction: null,
+                    reactions: { like: 0, love: 0, haha: 0, wow: 0, sad: 0, angry: 0, respect: 0, namaste: 0 },
+                    showComments: false,
+                    type: currentPostType
+                };
+
+                posts.unshift(newPost);
+                closeCreatePostModal();
+                renderNewsFeed();
+                
+                submitBtn.innerHTML = '<span>पोस्ट गर्नुहोस्</span>';
+                submitBtn.disabled = false;
+                
+                showNotification('तपाईंको पोस्ट सफलतापूर्वक साझा गरियो!', 'success');
+            }, 1500);
+        }
+
+        // Notification system
+        function showNotifications() {
+            document.getElementById('notificationsModal').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('notificationsModal').classList.add('show');
+            }, 10);
+            
+            // Mark notifications as read
+            appState.notifications.forEach(notif => notif.read = true);
+            updateNotificationCount();
+        }
+
+        function closeNotifications() {
+            const modal = document.getElementById('notificationsModal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        function updateNotificationCount() {
+            const unreadCount = appState.notifications.filter(n => !n.read).length;
+            document.getElementById('notificationCount').textContent = unreadCount || '';
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // User interactions
+        function showProfile() {
+            showNotification('प्रोफाइल पृष्ठ खोल्नुहोस्', 'success');
+        }
+
+        function openChat(userId) {
+            const user = appState.onlineFriends.find(f => f.id === userId);
+            showNotification(`${user.name} संग च्याट सुरु गर्नुहोस्`, 'success');
+        }
+
+        // Enhanced reaction system
+        function addReaction(postId, reactionType) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                // Remove previous user reaction
+                if (post.userReaction && post.userReaction !== reactionType) {
+                    post.reactions[post.userReaction]--;
+                }
+                
+                // Add new reaction
+                if (post.userReaction !== reactionType) {
+                    post.reactions[reactionType]++;
+                    post.userReaction = reactionType;
+                    showNotification(`तपाईंले ${REACTIONS[reactionType].emoji} ${REACTIONS[reactionType].name} प्रतिक्रिया दिनुभयो`);
+                } else {
+                    // Toggle off if same reaction clicked
+                    post.reactions[reactionType]--;
+                    post.userReaction = null;
+                    showNotification('प्रतिक्रिया हटाइयो');
+                }
+                
+                renderNewsFeed();
+            }
+        }
+
+        // Comment system
+        function toggleComments(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.showComments = !post.showComments;
+                renderNewsFeed();
+            }
+        }
+
+        function addCommentToPost(postId) {
+            const commentInput = document.getElementById(`commentInput-${postId}`);
+            const comment = commentInput.value.trim();
+            
+            if (comment) {
+                const post = posts.find(p => p.id === postId);
+                if (post) {
+                    post.comments.push({
+                        user: appState.currentUser.name,
+                        comment: comment,
+                        time: 'अहिले'
+                    });
+                    commentInput.value = '';
+                    renderNewsFeed();
+                    showNotification('प्रतिक्रिया थपियो!');
+                }
+            }
+        }
+
+        // Share functionality
+        function sharePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.shares++;
+                renderNewsFeed();
+                showNotification('पोस्ट साझा गरियो!');
+            }
+        }
+
+        // Save post functionality
+        function savePost(postId) {
+            showNotification('पोस्ट बचत गरियो!');
+        }
+
+        // Render functions
+        function renderNewsFeed() {
+            const newsFeed = document.getElementById('newsFeed');
+            newsFeed.innerHTML = '';
+
+            if (posts.length === 0) {
+                newsFeed.innerHTML = `
+                    <div class="post">
+                        <div class="post-content" style="text-align: center; padding: 40px;">
+                            <h3 class="devanagari">नेपालसँगैमा स्वागत छ! 🇳🇵</h3>
+                            <p class="devanagari">पहिलो व्यक्ति बन्नुहोस् जसले नेपालको बारेमा साझा गर्छ।</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            posts.forEach(post => {
+                const postElement = createPostElement(post);
+                newsFeed.appendChild(postElement);
+            });
+        }
+
+        function renderFilteredPosts(filteredPosts, query) {
+            const newsFeed = document.getElementById('newsFeed');
+            newsFeed.innerHTML = '';
+
+            if (filteredPosts.length === 0) {
+                newsFeed.innerHTML = `
+                    <div class="post">
+                        <div class="post-content" style="text-align: center; padding: 40px;">
+                            <h3 class="devanagari">"${query}" को लागि कुनै परिणाम फेला परेन</h3>
+                            <p class="devanagari">कृपया अर्को शब्दले खोज्नुहोस्</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredPosts.forEach(post => {
+                const postElement = createPostElement(post);
+                newsFeed.appendChild(postElement);
+            });
+        }
+
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post';
+            
+            // Calculate total reactions
+            const totalReactions = Object.values(post.reactions).reduce((a, b) => a + b, 0);
+            
+            // Get top 3 reactions by count
+            const topReactions = Object.entries(post.reactions)
+                .filter(([_, count]) => count > 0)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 3)
+                .map(([reaction]) => REACTIONS[reaction].emoji);
+            
+            const commentsHTML = post.showComments ? `
+                <div class="comments-section">
+                    ${post.comments.map(comment => `
+                        <div class="comment">
+                            <div class="user-avatar-small" style="width: 32px; height: 32px; font-size: 12px;">${comment.user.charAt(0)}</div>
+                            <div class="comment-content">
+                                <strong>${comment.user}</strong>
+                                <p>${comment.comment}</p>
+                                <small>${comment.time}</small>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div class="comment-input">
+                        <input type="text" id="commentInput-${post.id}" placeholder="आफ्नो प्रतिक्रिया लेख्नुहोस्..." class="devanagari">
+                        <button class="btn btn-primary" onclick="addCommentToPost(${post.id})" style="padding: 8px 16px; font-size: 12px;">पठाउनुहोस्</button>
+                    </div>
+                </div>
+            ` : '';
+
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="user-avatar-small devanagari">${post.userInitial}</div>
+                        <div class="user-info">
+                            <h3 class="devanagari">${post.userName}</h3>
+                            <div class="user-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span class="devanagari">${post.location}</span>
+                                <span class="post-meta devanagari">• ${post.timestamp}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-content devanagari">
+                    ${post.content}
+                </div>
+                <div class="post-stats" onclick="toggleComments(${post.id})">
+                    <div class="reactions-count">
+                        ${topReactions.join('')} ${totalReactions}
+                    </div>
+                    <div class="comments-shares devanagari">
+                        ${post.comments.length} प्रतिक्रिया • ${post.shares} साझा
+                    </div>
+                </div>
+                ${commentsHTML}
+                <div class="post-actions-buttons">
+                    <button class="action-btn ${post.userReaction ? 'active' : ''}" 
+                            onclick="addReaction(${post.id}, 'like')">
+                        ${post.userReaction === 'like' ? REACTIONS.like.emoji : '👍'} <span class="devanagari">मनपर्यो</span>
+                        <div class="reactions-panel">
+                            ${Object.entries(REACTIONS).map(([key, reaction]) => `
+                                <div class="reaction ${key}" onclick="event.stopPropagation(); addReaction(${post.id}, '${key}')" title="${reaction.name}">
+                                    ${reaction.emoji}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </button>
+                    <button class="action-btn" onclick="toggleComments(${post.id})">
+                        <i class="fas fa-comment"></i> <span class="devanagari">प्रतिक्रिया</span>
+                    </button>
+                    <button class="action-btn" onclick="sharePost(${post.id})">
+                        <i class="fas fa-share"></i> <span class="devanagari">साझा</span>
+                    </button>
+                    <button class="action-btn" onclick="savePost(${post.id})">
+                        <i class="fas fa-bookmark"></i> <span class="devanagari">बचत</span>
+                    </button>
+                </div>
+            `;
+
+            return postDiv;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    if (modal.id === 'createPostModal') closeCreatePostModal();
+                    if (modal.id === 'notificationsModal') closeNotifications();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
