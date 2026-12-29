@@ -1,38 +1,52 @@
 # NepalSangai — नेपालसँगै
 
-NepalSangai is a Nepali-language web interface concept presented in a standalone HTML file. The current page includes a Nepal-focused visual identity, Devanagari typography, language controls, search-style UI, navigation, sidebars, and social-feed-style content components.
+A Nepal-focused, guest-first community interface with Nepali as the default language and a 10-language selector.
 
-## Project status
+## Live-ready frontend entry point
 
-The repository currently contains a single HTML front-end file: `Nepal Sngai.html.html`. The code should be treated as a UI prototype/demo, not as a deployed social network or a production service.
+- `index.html` is the GitHub Pages entry point.
+- `Nepal Sngai.html.html` is the earlier UI concept retained for reference.
+- No build step or package installation is required; open `index.html` in a modern browser.
 
-The repository does not currently document a backend, authentication service, database, moderation system, or live user-generated-content infrastructure. Do not enter real personal information or treat visible demo controls as connected services.
+## Included in this preview
 
-## Run locally
+- Nepali default interface with English, Hindi, Maithili, Bhojpuri, Bengali, Chinese, Spanish, Arabic, and French options.
+- Responsive desktop and mobile layouts.
+- Guest-first browsing; no login required to view the demo.
+- Local guest display name, post creation, likes, comments, search, saved-post filter, sorting, sharing, and dark mode.
+- Browser-local persistence using localStorage.
 
-1. Clone or download this repository.
-2. Open `Nepal Sngai.html.html` in a modern browser.
-3. An internet connection may be needed for externally hosted fonts and icons.
+## Important limitations
 
-## Current technology
+This is a **static frontend preview**, not yet a production social network.
 
-- HTML
-- CSS
-- JavaScript embedded in the HTML page
-- Google Fonts (Hind Siliguri and Noto Sans Devanagari)
-- Font Awesome icons
+- Guest posts, likes, comments, and profile name are stored only in the current browser/device. They are not shared with other visitors and may be cleared by browser data cleanup.
+- The guest profile is not real authentication. No password, email account, or secure user identity is created.
+- There is no shared database, server-side image upload, real-time chat, notifications, moderation backend, or cross-device sync.
+- The language selector translates the interface labels. User-generated post content is not automatically translated.
+- Do not enter sensitive personal information.
 
-## Development priorities
+To make this a real multi-user platform, connect a secure backend/database and authentication provider, then add moderation, reporting, privacy controls, and upload handling.
 
-- Separate markup, styles, and scripts into maintainable files.
-- Document which interactions are functional and which are visual demonstrations.
-- Add accessibility and responsive-layout testing.
-- Define privacy, security, moderation, and data-storage requirements before adding accounts or user-generated content.
-- Add a backend and tests only when the product requirements are defined.
+## Publish with GitHub Pages
+
+1. Open this repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then save.
+5. Wait for the Pages deployment to finish. The site will be available at the Pages URL shown in Settings → Pages.
+
+Future commits to the selected branch will update the published site automatically.
+
+## Technology
+
+- HTML, CSS, and vanilla JavaScript
+- Google Fonts (DM Sans and Noto Sans Devanagari)
+- Browser localStorage for this-device demo state
 
 ## License
 
-No explicit repository license is currently declared. Unless a license is added, reuse and redistribution are not automatically permitted.
+No explicit repository license is declared. Unless a license is added, reuse and redistribution are not automatically permitted.
 
 ## Maintainer
 
