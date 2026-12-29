@@ -134,7 +134,12 @@ create policy "Authors delete their posts" on public.posts for delete using (aut
 create policy "Comments readable with public posts" on public.comments for select using (
   exists (select 1 from public.posts p where p.id = post_id and (p.visibility = 'public' or p.author_id = auth.uid()))
 );
-create policy "Signed-in users comment as themselves" on public.comments for insert with check (auth.uid() = author_id);
+create policy "Signed-in users comment on visible posts" on public.comments for insert with check (
+  auth.uid() = author_id and exists (
+    select 1 from public.posts p
+    where p.id = post_id and (p.visibility = 'public' or p.author_id = auth.uid())
+  )
+);
 create policy "Authors delete own comments" on public.comments for delete using (auth.uid() = author_id);
 
 create policy "Reactions readable" on public.reactions for select using (true);
@@ -145,7 +150,7 @@ create policy "Users remove their own reaction" on public.reactions for delete u
 create policy "Communities readable" on public.communities for select using (true);
 create policy "Signed-in users create communities" on public.communities for insert with check (auth.uid() = created_by);
 create policy "Memberships readable" on public.community_members for select using (true);
-create policy "Users join as themselves" on public.community_members for insert with check (auth.uid() = user_id);
+create policy "Users join as members" on public.community_members for insert with check (auth.uid() = user_id and role = 'member');
 create policy "Users leave themselves" on public.community_members for delete using (auth.uid() = user_id);
 
 create policy "Follows readable" on public.follows for select using (true);
